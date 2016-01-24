@@ -11,25 +11,15 @@ Or install it yourself as:
 ```bash
 $ gem install letsencrypt_plugin
 ```
-### 2. Install letsencrypt_plugin migration
-If you are using DB (otherwise you can skip this step).
-
-After that you have to run two following commands to copy letsencrypt_plugin database migration to your application and create `letsencrypt_plugin_challenges` table: 
-```bash
-$ rake letsencrypt_plugin:install:migrations
-```
-```bash
-$ rake db:migrate
-```
-### 3. Create configuration
+### 2. Create configuration
 Next, you have to create configuration (template below):
 ```yaml
 default: &default
-  endpoint: "https://acme-v01.api.letsencrypt.org/"
-  email: "your@email.address"
-  domain: "example.com"
-  private_key: "key/keyfile.pem"                            # in Rails.root
-  output_cert_dir: "certificates"                           # in Rails.root
+  endpoint: 'https://acme-v01.api.letsencrypt.org/'
+  email: 'your@email.address'
+  domain: 'example.com'
+  private_key: 'key/keyfile.pem'                            # in Rails.root
+  output_cert_dir: 'certificates'                           # in Rails.root
   
 production:
   <<: *default
@@ -41,6 +31,17 @@ test:
   <<: *default
 ```
 and put it into `Rails.root/config/letsencrypt_plugin.yml` file.
+
+### 3. Install letsencrypt_plugin migration
+If you are using DB (otherwise you can skip this step).
+
+After that you have to run two following commands to copy letsencrypt_plugin database migration to your application and create `letsencrypt_plugin_challenges` table: 
+```bash
+$ rake letsencrypt_plugin:install:migrations
+```
+```bash
+$ rake db:migrate
+```
 
 ### 4. Create private key
 If you don't have previously generated private key you can create it by running following command (**Note:** Please use key size between 2048 - 4096 bits, because [Let's Encrypt server doesn't allow keys larger than 4096 bits](https://community.letsencrypt.org/t/private-key-size-4096-strange-error-message/8396/2))
