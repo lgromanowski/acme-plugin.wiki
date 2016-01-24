@@ -32,6 +32,20 @@ test:
 ```
 and put it into `Rails.root/config/letsencrypt_plugin.yml` file.
 
+Next you have to create directories used in ```private_key``` and ```output_cert_dir``` variables (if they does not exist yet):
+
+```
+mkdir key certificates
+```
+
+#### 2a. Multiple domains
+If you would like to generate certificate for multiple domains, ie. ```www.example.com```, ```example.com```, ```other.example.com``` then please add them separated by space:
+
+```ruby
+  domain: example.com www.example.com other.example.com
+```
+
+
 ### 3. Install letsencrypt_plugin migration
 If you are using DB (otherwise you can skip this step).
 
