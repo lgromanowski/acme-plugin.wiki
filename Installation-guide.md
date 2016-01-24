@@ -44,7 +44,19 @@ If you would like to generate certificate for multiple domains, ie. ```example.c
 ```ruby
   domain: example.com www.example.com other.example.com
 ```
+Please bear in mind that if you would like to generate certificate for multiple domains than you have to create symlinks between sub-domains and main domain www directory. For example:
 
+```
++---- /var/www 
+            |
+            + --- example.com
+                  ^  ^
+                  |  |
+                  |  + --- other1.example.com
+                  |
+                  + --- other2.example.com
+```
+It is because challenge verification is handled by the domain where the letsencrypt_plugin script has been installed and run
 
 ### 3. Install letsencrypt_plugin migration
 If you are using DB (otherwise you can skip this step).
@@ -70,7 +82,7 @@ Next, you have to mount `letsencrypt_plugin` engine in routes.rb:
 
 ```ruby
 Rails.application.routes.draw do
-  mount LetsencryptPlugin::Engine, at: "/"  # It must be at root level
+  mount LetsencryptPlugin::Engine, at: '/'  # It must be at root level
 
   # Other routes...
 
