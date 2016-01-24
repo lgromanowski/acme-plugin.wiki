@@ -39,7 +39,7 @@ mkdir key certificates
 ```
 
 #### 2a. Multiple domains
-If you would like to generate certificate for multiple domains, ie. ```www.example.com```, ```example.com```, ```other.example.com``` then please add them separated by space:
+If you would like to generate certificate for multiple domains, ie. ```example.com```, ```www.example.com```, ```other.example.com``` then please add them separated by space:
 
 ```ruby
   domain: example.com www.example.com other.example.com
