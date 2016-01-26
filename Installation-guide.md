@@ -18,11 +18,16 @@ default: &default
   endpoint: 'https://acme-v01.api.letsencrypt.org/'
   email: 'your@email.address'
   domain: 'example.com'
-# in Rails.root, path to private key
+
+  # in Rails.root, path to private key
   private_key: 'key/keyfile.pem'
-# in Rails.root, path where certificates will be stored (on Heroku this variable is ignored)
+
+  # in Rails.root, path where certificates
+  # will be stored (on Heroku this variable is ignored)
   output_cert_dir: 'certificates'
-# in Rails.root, path where challenge token will be stored in case when DB will not be used
+
+  # in Rails.root, path where challenge token
+  # will be stored in case when DB will not be used
   challenge_dir_name: 'challenge'
 
 production:
