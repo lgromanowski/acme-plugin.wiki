@@ -18,9 +18,13 @@ default: &default
   endpoint: 'https://acme-v01.api.letsencrypt.org/'
   email: 'your@email.address'
   domain: 'example.com'
-  private_key: 'key/keyfile.pem'                            # in Rails.root
-  output_cert_dir: 'certificates'                           # in Rails.root
-  
+# in Rails.root, path to private key
+  private_key: 'key/keyfile.pem'
+# in Rails.root, path where certificates will be stored (on Heroku this variable is ignored)
+  output_cert_dir: 'certificates'
+# in Rails.root, path where challenge token will be stored in case when DB will not be used
+  challenge_dir_name: 'challenge'
+
 production:
   <<: *default
   
@@ -36,6 +40,10 @@ Next you have to create directories used in ```private_key``` and ```output_cert
 
 ```
 mkdir key certificates
+```
+If DB wont be used for storing challenge token:
+```
+mkdir challenge
 ```
 
 #### 2a. Multiple domains
