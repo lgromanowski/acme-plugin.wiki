@@ -16,8 +16,8 @@ Next, you have to create configuration (template below):
 ```yaml
 default: &default
   endpoint: 'https://acme-v01.api.letsencrypt.org/'
-  email: '<%= ['example.com', 'www.example.com', 'mail.example.com'].join(' ') %>'
-  domain: 'example.com'
+  email: 'youremailhere@gmail.com'
+  domain: '<%= ['example.com', 'www.example.com', 'mail.example.com'].join(' ') %>'
 
   # in Rails.root, path to private key
   private_key: 'key/keyfile.pem'
