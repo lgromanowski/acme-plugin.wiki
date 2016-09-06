@@ -16,7 +16,7 @@ Next, you have to create configuration (template below):
 ```yaml
 default: &default
   endpoint: 'https://acme-v01.api.letsencrypt.org/'
-  email: 'your@email.address'
+  email: '<%= ['example.com', 'www.example.com', 'mail.example.com'].join(' ') %>'
   domain: 'example.com'
 
   # in Rails.root, path to private key
@@ -40,6 +40,8 @@ test:
   <<: *default
 ```
 and put it into `Rails.root/config/letsencrypt_plugin.yml` file.
+
+letsencrypt_plugin.yml supports erb syntax allowing key values to be generated when the rails app is initialized. This allows specifically for support for multiple semi-dynamic domains/subdomains (see above example) which could be pulled from the database if need be.
 
 Next you have to create directories used in ```private_key``` and ```output_cert_dir``` variables (if they does not exist yet):
 
