@@ -57,6 +57,10 @@ If you would like to generate certificate for multiple domains, ie. ```example.c
 ```ruby
   domain: example.com www.example.com other.example.com
 ```
+or
+```erb
+  domain: '<%= ['example.com', 'www.example.com', 'other.example.com'].join(' ') %>'
+```
 Please bear in mind that if you would like to generate certificate for multiple domains than you have to create symlinks between sub-domains and main domain www directory. For example:
 
 ```
