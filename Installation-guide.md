@@ -22,6 +22,9 @@ default: &default
   # in Rails.root, path to private key
   private_key: 'key/keyfile.pem'
 
+  # Private key stored in the database
+  # private_key_in_db: true
+
   # in Rails.root, path where certificates
   # will be stored (on Heroku this variable is ignored)
   output_cert_dir: 'certificates'
