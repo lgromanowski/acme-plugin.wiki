@@ -25,12 +25,13 @@ default: &default
   # Private key stored in the database
   # private_key_in_db: true
 
-  # in Rails.root, path where certificates
-  # will be stored (on Heroku this variable is ignored)
+  # in Rails.root, path where certificates will be stored
+  # NOTE: on Heroku, this variable is ignored
   output_cert_dir: 'certificates'
 
-  # in Rails.root, path where challenge token
-  # will be stored in case when DB will not be used
+  # in Rails.root, path where challenge token will be stored
+  # in situations when database will not be used
+  # NOTE: on Heroku, comment out this line and use the database
   challenge_dir_name: 'challenge'
 
 production:
