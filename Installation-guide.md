@@ -65,7 +65,7 @@ or
 ```erb
   domain: "<%= ['example.com', 'www.example.com', 'other.example.com'].join(' ') %>"
 ```
-Please bear in mind that if you would like to generate certificate for multiple domains than you have to create symlinks between sub-domains and main domain www directory. For example:
+Please bear in mind that if you would like to generate certificate for multiple domains then you have to create symlinks between sub-domains and main domain www directory. For example:
 
 ```
 +---- /var/www 
@@ -77,28 +77,38 @@ Please bear in mind that if you would like to generate certificate for multiple 
                   |
                   + --- other2.example.com
 ```
-It is because challenge verification is handled by the domain where the letsencrypt_plugin script has been installed and run
+
+It is because challenge verification is handled by the domain where the letsencrypt_plugin script has been installed and run.  Symlinking and directories not necessary on Heroku.
 
 ### 3. Install letsencrypt_plugin migration
-If you are using DB (otherwise you can skip this step).
 
-After that you have to run two following commands to copy letsencrypt_plugin database migration to your application and create `letsencrypt_plugin_challenges` table: 
+Skip this step if you are not using the database process.
+
+NOTE: the database process is required on Heroku, as the filesystem is not shared between worker dynos and web dynos (thus the challenges cannot be accessed).
+
+Run the two following commands to copy letsencrypt_plugin database migrations to your application and create `letsencrypt_plugin_challenges` and `letsencrypt_plugin_settings` tables:
+ 
 ```bash
 $ rake letsencrypt_plugin:install:migrations
 ```
+
 ```bash
 $ rake db:migrate
 ```
 
 ### 4. Create private key
 If you don't have previously generated private key you can create it by running following command (**Note:** Please use key size between 2048 - 4096 bits, because [Let's Encrypt server doesn't allow keys larger than 4096 bits](https://community.letsencrypt.org/t/private-key-size-4096-strange-error-message/8396/2))
+
 ```bash
 $ openssl genrsa 4096 > key/keyfile.pem
 ```
+
 ### 5. Create output directory
+
 `output_cert_dir` must exist - it wont be created automaticaly (when running on Heroku output directory will be ignored - certificates will be displayed on console instead of saving on disk).
 
 ### 6. Mount letsencrypt_plugin engine
+
 Next, you have to mount `letsencrypt_plugin` engine in routes.rb:
 
 ```ruby
@@ -109,7 +119,9 @@ Rails.application.routes.draw do
 
 end
 ```
+
 ### 7. Restart your application
+
 ```bash
 $ touch tmp/restart.txt
 ```
