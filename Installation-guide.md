@@ -35,12 +35,18 @@ default: &default
   challenge_dir_name: 'challenge'
 
 production:
+  # if 'cert_name' is set, the keys are saved with this name, if not the first string from key 'domain' will be used
+  cert_name: 'production'
   <<: *default
   
 development:
+  # if 'cert_name' is set, the keys are saved with this name, if not the first string from key 'domain' will be used
+  cert_name: 'development'
   <<: *default
 
 test:
+  # if 'cert_name' is set, the keys are saved with this name, if not the first string from key 'domain' will be used
+  cert_name: 'test'
   <<: *default
 ```
 and put it into `Rails.root/config/letsencrypt_plugin.yml` file.
