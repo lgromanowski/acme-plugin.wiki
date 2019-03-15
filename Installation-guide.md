@@ -1,7 +1,7 @@
-### 1. Install letsencrypt_plugin gem
+### 1. Install acme_plugin gem
 Add below line to your application's Gemfile:
 ```ruby
-gem 'letsencrypt_plugin'
+gem 'acme_plugin'
 ```
 And then execute:
 ```bash
@@ -9,7 +9,7 @@ $ bundle install
 ```
 Or install it yourself as:
 ```bash
-$ gem install letsencrypt_plugin
+$ gem install acme_plugin
 ```
 ### 2. Create configuration
 Next, you have to create configuration (template below):
@@ -84,18 +84,18 @@ Please bear in mind that if you would like to generate certificate for multiple 
                   + --- other2.example.com
 ```
 
-It is because challenge verification is handled by the domain where the letsencrypt_plugin script has been installed and run.  Symlinking and directories not necessary on Heroku.
+It is because challenge verification is handled by the domain where the acme_plugin script has been installed and run.  Symlinking and directories not necessary on Heroku.
 
-### 3. Install letsencrypt_plugin migration
+### 3. Install acme_plugin migration
 
 Skip this step if you are not using the database process.
 
 NOTE: the database process is required on Heroku, as the filesystem is not shared between worker dynos and web dynos (thus the challenges cannot be accessed).
 
-Run the two following commands to copy letsencrypt_plugin database migrations to your application and create `letsencrypt_plugin_challenges` and `letsencrypt_plugin_settings` tables:
+Run the two following commands to copy acme_plugin database migrations to your application and create `acme_plugin_challenges` and `acme_plugin_settings` tables:
  
 ```bash
-$ rake letsencrypt_plugin:install:migrations
+$ rake acme_plugin:install:migrations
 ```
 
 ```bash
@@ -113,13 +113,13 @@ $ openssl genrsa 4096 > key/keyfile.pem
 
 `output_cert_dir` must exist - it wont be created automaticaly (when running on Heroku output directory will be ignored - certificates will be displayed on console instead of saving on disk).
 
-### 6. Mount letsencrypt_plugin engine
+### 6. Mount acme_plugin engine
 
-Next, you have to mount `letsencrypt_plugin` engine in routes.rb:
+Next, you have to mount `acme_plugin` engine in routes.rb:
 
 ```ruby
 Rails.application.routes.draw do
-  mount LetsencryptPlugin::Engine, at: '/'  # It must be at root level
+  mount AcmePlugin::Engine, at: '/'  # It must be at root level
 
   # Other routes...
 
