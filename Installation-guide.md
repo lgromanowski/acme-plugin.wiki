@@ -49,7 +49,7 @@ test:
   cert_name: 'test'
   <<: *default
 ```
-and put it into `Rails.root/config/letsencrypt_plugin.yml` file.
+and put it into `Rails.root/config/acme_plugin.yml` file.
 
 Next you have to create directories used in ```private_key``` and ```output_cert_dir``` variables (if they does not exist yet):
 
@@ -62,7 +62,7 @@ mkdir challenge
 ```
 
 #### 2a. Multiple domains
-If you would like to generate certificate for multiple domains, ie. ```example.com```, ```www.example.com```, ```other.example.com``` then please add them separated by space. letsencrypt_plugin.yml supports erb syntax allowing key values to be generated when the rails app is initialized. This allows specifically for support for multiple semi-dynamic domains/subdomains (see above example) which could be pulled from the database if need be.
+If you would like to generate certificate for multiple domains, ie. ```example.com```, ```www.example.com```, ```other.example.com``` then please add them separated by space. acme_plugin.yml supports erb syntax allowing key values to be generated when the rails app is initialized. This allows specifically for support for multiple semi-dynamic domains/subdomains (see above example) which could be pulled from the database if need be.
 
 ```ruby
   domain: example.com www.example.com other.example.com
